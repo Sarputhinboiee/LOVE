@@ -1,0 +1,254 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day 💘</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:'Segoe UI',sans-serif;overflow:hidden}
+
+/* Pages */
+.page{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+flex-direction:column;text-align:center;padding:24px;color:white}
+#page1{display:flex}
+
+/* Card & Buttons */
+.card{background:white;color:#ff3366;padding:30px;border-radius:20px}
+.buttons{display:flex;gap:16px;justify-content:center;margin-top:14px}
+button{padding:12px 24px;border:none;border-radius:25px;background:#ff3366;color:white;font-size:18px;cursor:pointer}
+#noBtn{background:#ddd;color:#333;position:relative}
+
+/* Hearts */
+.heart{position:fixed;bottom:-40px;font-size:18px;opacity:.6;animation:float 8s linear infinite}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-110vh)}}
+
+/* Photos grid with smooth entry */
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:14px;max-width:360px}
+.photos img{
+  width:100%;height:100px;object-fit:cover;border-radius:16px;cursor:pointer;
+  opacity:0;transform:translateY(20px) scale(.95);animation:photoIn .8s forwards;
+}
+.photos img:nth-child(1){animation-delay:.1s}
+.photos img:nth-child(2){animation-delay:.2s}
+.photos img:nth-child(3){animation-delay:.3s}
+.photos img:nth-child(4){animation-delay:.4s}
+.photos img:nth-child(5){animation-delay:.5s}
+.photos img:nth-child(6){animation-delay:.6s}
+.photos img:nth-child(7){animation-delay:.7s}
+.photos img:nth-child(8){animation-delay:.8s}
+@keyframes photoIn{to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Viewer */
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;flex-direction:column}
+#viewer img{max-width:90%;max-height:70%}
+#quote{margin-top:12px;font-style:italic}
+
+/* Text */
+.big{font-size:34px;margin-bottom:10px}
+.med{font-size:22px;max-width:700px;line-height:1.6}
+
+/* LDR lines */
+#ldrMessage{font-size:26px;line-height:1.6;max-width:700px}
+
+/* Final sign */
+#finalSign{display:none;margin-top:30px;font-size:28px}
+
+/* Growth bars */
+.bar{background:#ffffff33;border-radius:10px;margin-top:6px}
+.fill{background:white;color:#ff3366;padding:6px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<28;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  h.innerText="💖";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+  <div class="card">
+    <h1>Happy Valentine’s Day 💘</h1>
+    <p>Will you be my Valentine? 💌</p>
+    <div class="buttons">
+      <button id="yesBtn">YES 💕</button>
+      <button id="noBtn">NO 😜</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 Photos (improved) -->
+<div id="page2" class="page">
+  <div class="photos">
+    <img src="pic1.jpg"><img src="pic2.jpg"><img src="pic3.jpg"><img src="pic4.jpg">
+    <img src="pic5.jpg"><img src="pic6.jpg"><img src="pic7.jpg"><img src="pic8.jpg">
+  </div>
+
+  <div class="med" style="margin-top:18px;">
+    Our little memories… still my favourite moments 💞
+  </div>
+
+  <button id="nextBtn" style="margin-top:18px;">Next 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="big">One day this distance will end… 💞</div>
+  <div class="med">Until then, I’m loving you from every mile ❤️</div>
+  <button id="nextBtn2">One More Thing 💌</button>
+</div>
+
+<!-- PAGE 4 LDR -->
+<div id="page4" class="page">
+  <div id="ldrMessage"></div>
+  <button id="nextBtn3" style="display:none;margin-top:20px">Continue ➜</button>
+</div>
+
+<!-- PAGE 5 Memories -->
+<div id="page5" class="page">
+  <div class="big">Every memory with you</div>
+  <div class="med">is my favourite place to live in my mind 💗</div>
+  <button id="nextBtn4">See My Growth</button>
+</div>
+
+<!-- PAGE 6 Growth -->
+<div id="pageGrowth" class="page">
+  <div class="big">In the last one month…</div>
+  <div class="med">Even when we stayed apart, I worked on myself.</div>
+
+  <div style="width:320px;margin-top:20px;text-align:left">
+    <div>Namaz</div><div class="bar"><div class="fill" style="width:80%">4 / 5</div></div>
+    <div style="margin-top:12px">No Phone Addiction</div><div class="bar"><div class="fill" style="width:70%">3.5 / 5</div></div>
+    <div style="margin-top:12px">Earning Effort</div><div class="bar"><div class="fill" style="width:60%">3 / 5</div></div>
+    <div style="margin-top:12px">Future Savings</div><div class="bar"><div class="fill" style="width:60%">3 / 5</div></div>
+    <div style="margin-top:12px">Gym Consistency</div><div class="bar"><div class="fill" style="width:80%">4 / 5</div></div>
+  </div>
+
+  <button id="nextBtnGrowth">What I Promise Next</button>
+</div>
+
+<!-- PAGE 7 Promise -->
+<div id="page6" class="page">
+  <div class="big">No matter how long this distance takes…</div>
+  <div class="med">I’m still choosing you, every single day.<br><br>
+  And when I finally see you — I’m never letting you go. 🤍</div>
+  <button id="nextBtn5">One Last Page 💌</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="page7" class="page">
+  <div id="finalMessage" class="med" style="font-size:24px;"></div>
+  <div id="finalSign">Waiting for you… <b>Sarf</b> ❤️</div>
+</div>
+
+<!-- Viewer -->
+<div id="viewer" onclick="viewer.style.display='none'">
+  <img><div id="quote"></div>
+</div>
+
+<script>
+const quotes=[
+"Un kitta irukka mudiyala… aana un ninaivu pothum ❤️",
+"Distance means nothing when you mean everything",
+"I miss you every single day",
+"You are always in my heart"
+];
+
+const ldrLines=[
+"I miss you more than words can explain…",
+"Every day without you feels incomplete.",
+"This distance is really hard.",
+"But even from miles away, my heart still chooses you.",
+"I wish I could hold your hand now.",
+"Until that day comes…",
+"I will keep loving you from every mile."
+];
+
+const finalLines=[
+"Sorry for everything di chello…",
+"I may have made many mistakes without realizing.",
+"Unaku romba tolla kuduthuten — adhukku manasukulla kashtam irukku.",
+"Ennala dhaan nee veetla neraya pressure face panniruka.",
+"Ellarukum sincerely sorry.",
+"But one thing is true — I love you forever. 💖"
+];
+
+/* Navigation */
+yesBtn.onclick=()=>{page1.style.display="none";page2.style.display="flex";music.volume=0.6;music.play().catch(()=>{});}
+nextBtn.onclick=()=>{page2.style.display="none";page3.style.display="flex";}
+nextBtn2.onclick=()=>{page3.style.display="none";page4.style.display="flex";showLines();}
+nextBtn3.onclick=()=>{page4.style.display="none";page5.style.display="flex";}
+nextBtn4.onclick=()=>{page5.style.display="none";pageGrowth.style.display="flex";}
+nextBtnGrowth.onclick=()=>{pageGrowth.style.display="none";page6.style.display="flex";}
+nextBtn5.onclick=showFinalPage;
+
+/* NO escape */
+function moveNo(){noBtn.style.position="absolute";noBtn.style.left=Math.random()*80+"%";noBtn.style.top=Math.random()*80+"%";}
+noBtn.onmouseover=moveNo; noBtn.ontouchstart=moveNo;
+
+/* Photo zoom */
+document.querySelectorAll(".photos img").forEach(img=>{
+  img.onclick=()=>{
+    viewer.style.display="flex";
+    viewer.querySelector("img").src=img.src;
+    quote.innerText=quotes[Math.floor(Math.random()*quotes.length)];
+  }
+});
+
+/* LDR lines */
+function showLines(){
+  const box=document.getElementById("ldrMessage");box.innerHTML="";let i=0;
+  function add(){
+    if(i<ldrLines.length){
+      const d=document.createElement("div");d.style.marginBottom="10px";d.style.opacity="0";
+      d.innerText=ldrLines[i];box.appendChild(d);
+      setTimeout(()=>{d.style.transition="1s";d.style.opacity="1"},100);
+      i++;setTimeout(add,2000);
+    }else{nextBtn3.style.display="inline-block";}
+  } add();
+}
+
+/* Final page */
+function showFinalPage(){
+  page6.style.display="none";page7.style.display="flex";
+  const box=document.getElementById("finalMessage");box.innerHTML="";let i=0;
+  function add(){
+    if(i<finalLines.length){
+      const d=document.createElement("div");d.style.marginBottom="10px";d.style.opacity="0";
+      d.innerText=finalLines[i];box.appendChild(d);
+      setTimeout(()=>{d.style.transition="1s";d.style.opacity="1"},100);
+      i++;setTimeout(add,2200);
+    }else{
+      setTimeout(()=>{finalSign.style.display="block";burstHearts();fadeOutMusic();},800);
+    }
+  } add();
+}
+
+/* Hearts burst */
+function burstHearts(){
+  for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.className="heart";h.style.left=(10+Math.random()*80)+"%";
+    h.style.animationDuration=(3+Math.random()*3)+"s";h.style.fontSize="24px";
+    h.innerText="💖";document.body.appendChild(h);
+  }
+}
+
+/* Music fade out */
+function fadeOutMusic(){
+  let v=music.volume;
+  const f=setInterval(()=>{ if(v>0){ v-=0.05; music.volume=v; } else clearInterval(f); },300);
+}
+</script>
+</body>
+</html>
